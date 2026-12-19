@@ -1,0 +1,6 @@
+{
+  "name": "Stickman Legions",
+  "description": "A 2D stickman lane battle strategy game featuring Ironblade, Swiftshot, Pikeguard, Boulderbreaker, and Thunderhoof with live stats, unit roster, campaign stages, and sandbox skirmishes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

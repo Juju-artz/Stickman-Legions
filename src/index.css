@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #161412;
+    color: #f5f2eb;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease, box-shadow 180ms ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes uiFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes uiModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes uiSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ui-modal-backdrop {
+  animation: uiFadeIn 190ms ease-out both;
+}
+
+.ui-modal-panel {
+  animation: uiModalIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-hud-drop {
+  animation: uiSlideDown 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rootFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.root-flow-line {
+  stroke-dasharray: 9 9;
+  animation: rootFlow 1.2s linear infinite;
+}
+
+@keyframes victoryRaysSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes victoryParticleRise {
+  0% {
+    transform: translateY(0) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.2) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes victoryCrestPop {
+  0% {
+    transform: scale(0.25) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.16) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes victoryStarPop {
+  0% {
+    transform: scale(0) rotate(-35deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.32) rotate(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.05) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes victoryShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes defeatAshFall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.78;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(105vh) translateX(36px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes defeatVignettePulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes defeatShieldDrop {
+  0% {
+    transform: translateY(-28px) scale(0.75) rotate(-12deg);
+    opacity: 0;
+  }
+  62% {
+    transform: translateY(4px) scale(1.04) rotate(4deg);
+    opacity: 1;
+  }
+  82% {
+    transform: translateY(-2px) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.victory-rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(251, 191, 36, 0.16) 0deg 14deg,
+    transparent 14deg 30deg
+  );
+  animation: victoryRaysSpin 28s linear infinite;
+}
+
+.victory-confetti {
+  animation: victoryParticleRise linear infinite;
+}
+
+.victory-crest {
+  animation: victoryCrestPop 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.victory-star-pop {
+  animation: victoryStarPop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.victory-title-shimmer {
+  background: linear-gradient(90deg, #f59e0b 0%, #fef08a 40%, #ffffff 50%, #fbbf24 65%, #d97706 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: victoryShimmer 3.2s linear infinite;
+}
+
+.defeat-vignette {
+  background: radial-gradient(circle at center, transparent 32%, rgba(127, 29, 29, 0.58) 100%);
+  animation: defeatVignettePulse 3.6s ease-in-out infinite;
+}
+
+.defeat-ash {
+  animation: defeatAshFall linear infinite;
+}
+
+.defeat-crest {
+  animation: defeatShieldDrop 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+  padding-top: max(0.45rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.safe-x {
+  padding-left: max(0.6rem, env(safe-area-inset-left));
+  padding-right: max(0.6rem, env(safe-area-inset-right));
+}
+
+.scrollbar-thin {
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(196, 178, 146, 0.3);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
