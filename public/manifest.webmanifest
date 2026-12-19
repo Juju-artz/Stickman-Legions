@@ -1,0 +1,18 @@
+{
+  "name": "Stickman Legions",
+  "short_name": "Stickman Legions",
+  "description": "Command stickman soldier classes in 2.5D lane battles on desktop, iPhone, and Android.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#161412",
+  "theme_color": "#1a1612",
+  "icons": [
+    {
+      "src": "./app-logo.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

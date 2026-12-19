@@ -783,9 +783,18 @@ export class BattleEngine {
   }
 
   private getGroundY() {
-    // Give short landscape phones extra room so the bottom command dock never covers the lane
-    const ratio = this.height < 480 ? 0.52 : this.height < 600 ? 0.58 : GROUND_Y_RATIO;
+    // Give short landscape phones optimal vertical space between slim top HUD and compact command dock
+    const ratio = this.height < 480 ? 0.56 : this.height < 600 ? 0.58 : GROUND_Y_RATIO;
     return Math.round(this.height * ratio);
+  }
+
+  private cameraGain(worldX: number): number {
+    const viewCenter = this.cameraX + this.width * 0.5;
+    const dist = Math.abs(worldX - viewCenter);
+    const maxDist = Math.max(460, this.width * 0.92);
+    if (dist >= maxDist) return 0;
+    const linear = 1 - dist / maxDist;
+    return Math.min(1, Math.max(0.18, linear * linear * 0.92 + 0.18));
   }
 
   private emitHud() {
@@ -1516,7 +1525,7 @@ export class BattleEngine {
           gravity: 280,
           kind: 'spark',
         });
-        if (!this.isDemo) soundEngine.playPickaxe();
+        if (!this.isDemo) soundEngine.playPickaxe(this.cameraGain(e.x));
       }
       if ((e.mineTimer ?? 0) <= 0) {
         const minerLv = isPlayer && !this.isDemo && this.mode !== 'sandbox' ? (this.upgrades.unitLevels.miner ?? 1) : 1;
@@ -1779,6 +1788,33 @@ export class BattleEngine {
       this.clampEntityXForBarrier(e);
     }
 
+    // Play per-unit walking / galloping / wheel-rolling / heavy stomping footsteps on stride phase ticks
+    if (!this.isDemo) {
+      for (const e of this.entities) {
+        if (e.isDead || (e.state !== 'walk' && e.state !== 'charge')) continue;
+        const rate =
+          e.unitId === 'thunderhoof'
+            ? e.state === 'charge'
+              ? 4.6
+              : 3.4
+            : e.unitId === 'boulderbreaker'
+              ? 2.2
+              : e.unitId === 'iron_golem' || e.unitId === 'warlord'
+                ? 1.75
+                : e.unitId === 'shadowblade'
+                  ? 3.8
+                  : e.unitId === 'aegiswall'
+                    ? 2.4
+                    : 3.0;
+        if (Math.floor((e.animPhase - dt) * rate) !== Math.floor(e.animPhase * rate)) {
+          const g = this.cameraGain(e.x);
+          if (g > 0.08) {
+            soundEngine.playFootstep(e.unitId, e.state === 'charge', (e.carryingGold ?? 0) > 0, g);
+          }
+        }
+      }
+    }
+
     // 2.5D Depth-Lane Overtaking (NO horizontal pushing!)
     for (const e of this.entities) {
       if (e.isDead) continue;
@@ -1926,8 +1962,9 @@ export class BattleEngine {
             ? attacker.x + attacker.facing * range
             : obj.x - attacker.facing * (obj.radius * 0.65);
 
+      const atkGain = this.cameraGain(attacker.x);
       if (attacker.unitId === 'swiftshot') {
-        soundEngine.playBow();
+        soundEngine.playBow(atkGain);
         const startX = attacker.x + attacker.facing * 14;
         const startY = groundY - 34;
         const flightTime = Math.max(0.32, Math.min(0.85, Math.abs(targetX - startX) / 470));
@@ -1958,7 +1995,7 @@ export class BattleEngine {
           trail: [],
         });
       } else if (attacker.unitId === 'frostcaster') {
-        soundEngine.playIceCast();
+        soundEngine.playIceCast(atkGain);
         const startX = attacker.x + attacker.facing * 12;
         const startY = groundY - 46;
         const flightTime = Math.max(0.35, Math.min(0.75, Math.abs(targetX - startX) / 420));
@@ -1991,7 +2028,7 @@ export class BattleEngine {
           trail: [],
         });
       } else if (attacker.unitId === 'cinderbrew') {
-        soundEngine.playFireBomb();
+        soundEngine.playFireBomb(atkGain);
         const startX = attacker.x + attacker.facing * 10;
         const startY = groundY - 38;
         const flightTime = Math.max(0.48, Math.min(0.85, Math.abs(targetX - startX) / 340));
@@ -2023,7 +2060,7 @@ export class BattleEngine {
           trail: [],
         });
       } else if (attacker.unitId === 'arcanist') {
-        soundEngine.playArcaneOrb();
+        soundEngine.playArcaneOrb(atkGain);
         const startX = attacker.x + attacker.facing * 12;
         const startY = groundY - 46;
         const flightTime = Math.max(0.32, Math.min(0.72, Math.abs(targetX - startX) / 410));
@@ -2053,7 +2090,7 @@ export class BattleEngine {
           trail: [],
         });
       } else if (attacker.unitId === 'necromancer') {
-        soundEngine.playCurseBolt();
+        soundEngine.playCurseBolt(atkGain);
         const startX = attacker.x + attacker.facing * 12;
         const startY = groundY - 44;
         const flightTime = Math.max(0.35, Math.min(0.78, Math.abs(targetX - startX) / 390));
@@ -2083,7 +2120,7 @@ export class BattleEngine {
           trail: [],
         });
       } else if (attacker.unitId === 'storm_caller') {
-        soundEngine.playLightningStrike();
+        soundEngine.playLightningStrike(atkGain);
         this.addShake(0.22, 6.2);
         this.particles.push({
           x: targetX,
@@ -2131,7 +2168,7 @@ export class BattleEngine {
           }
         }
       } else {
-        soundEngine.playCatapultFire();
+        soundEngine.playCatapultFire(atkGain);
         const startX = attacker.x + attacker.facing * 8;
         const startY = groundY - 52;
         const flightTime = Math.max(0.75, Math.min(1.25, Math.abs(targetX - startX) / 360));
@@ -2170,15 +2207,16 @@ export class BattleEngine {
     let totalDamage = baseDmg;
     const specialBonus = attacker.team === 'player' && !this.isDemo ? this.skillBonuses.specialMultBonus : 0;
 
+    const meleeGain = this.cameraGain(attacker.x);
     if (attacker.chargeReady && stats.chargeMultiplier) {
       isChargeHit = true;
       attacker.chargeReady = false;
       totalDamage *= stats.chargeMultiplier + specialBonus;
-      soundEngine.playCharge();
+      soundEngine.playCharge(meleeGain);
       this.addShake(0.14, 4.5);
     } else if (attacker.unitId === 'warlord') {
-      soundEngine.playBoulderImpact();
-      this.addShake(0.2, 6);
+      soundEngine.playWarlordSlam(meleeGain);
+      this.addShake(0.24, 6.8);
       this.particles.push({
         x: attacker.x + attacker.facing * 60,
         y: groundY + 2,
@@ -2192,8 +2230,8 @@ export class BattleEngine {
         kind: 'ring',
       });
     } else if (attacker.unitId === 'iron_golem') {
-      soundEngine.playBoulderImpact();
-      this.addShake(0.18, 5.5);
+      soundEngine.playIronGolemSlam(meleeGain);
+      this.addShake(0.22, 6.2);
       this.particles.push({
         x: attacker.x + attacker.facing * 48,
         y: groundY + 2,
@@ -2206,12 +2244,8 @@ export class BattleEngine {
         gravity: 0,
         kind: 'ring',
       });
-    } else if (attacker.unitId === 'shadowblade') {
-      soundEngine.playDagger();
-    } else if (attacker.unitId === 'ironblade') {
-      soundEngine.playSword();
     } else {
-      soundEngine.playSpear();
+      soundEngine.playUnitAttack(attacker.unitId, meleeGain);
     }
 
     const impactX =
@@ -2316,7 +2350,7 @@ export class BattleEngine {
             if (eStats.arrowBlockPct) {
               dmg *= 1 - eStats.arrowBlockPct;
               label = `BLOCK`;
-              soundEngine.playBlock();
+              soundEngine.playBlock(this.cameraGain(e.x));
             }
             this.applyDamage(e, dmg, Math.sign(p.vx) * 20, p.team, label, '#cbd5e1');
             hit = true;
@@ -2368,7 +2402,7 @@ export class BattleEngine {
       } else if (p.kind === 'fireflask') {
         if (p.y >= groundY + 2) {
           p.alive = false;
-          soundEngine.playFireBomb();
+          soundEngine.playFireBomb(this.cameraGain(p.x));
           this.addShake(0.14, 3.2);
           this.particles.push({
             x: p.x,
@@ -2535,8 +2569,8 @@ export class BattleEngine {
   }
 
   private handleBoulderImpact(p: Projectile, groundY: number) {
-    soundEngine.playBoulderImpact();
-    this.addShake(0.28, 7.5);
+    soundEngine.playBoulderImpact(this.cameraGain(p.x));
+    this.addShake(0.36, 9.2);
 
     this.particles.push({
       x: p.x,

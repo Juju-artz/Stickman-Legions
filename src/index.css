@@ -265,8 +265,151 @@
 }
 
 .safe-x {
-  padding-left: max(0.6rem, env(safe-area-inset-left));
-  padding-right: max(0.6rem, env(safe-area-inset-right));
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+/* Landscape phone optimization (iPhone Dynamic Island / Android landscape <= 520px height) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .safe-top {
+    padding-top: max(0.22rem, env(safe-area-inset-top));
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.22rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-x {
+    padding-left: max(0.85rem, env(safe-area-inset-left));
+    padding-right: max(0.85rem, env(safe-area-inset-right));
+  }
+
+  .land-topbar {
+    flex-wrap: nowrap !important;
+    gap: 0.35rem !important;
+    padding-bottom: 0.3rem !important;
+  }
+
+  .land-hud-btn {
+    height: 1.65rem !important;
+    min-width: 1.65rem !important;
+    padding-left: 0.35rem !important;
+    padding-right: 0.35rem !important;
+    font-size: 10px !important;
+  }
+
+  .land-statue-box {
+    width: 6.2rem !important;
+  }
+
+  .land-stage-pill {
+    display: flex !important;
+    font-size: 10px !important;
+    gap: 0.3rem !important;
+  }
+
+  .land-boss-offset {
+    top: calc(max(0.22rem, env(safe-area-inset-top)) + 2.1rem) !important;
+  }
+
+  .land-dock {
+    padding-top: 0.25rem !important;
+    gap: 0.22rem !important;
+  }
+
+  .land-spell-btn {
+    padding: 0.16rem 0.42rem !important;
+    font-size: 10px !important;
+    gap: 0.25rem !important;
+  }
+
+  .land-miner-btn {
+    width: 50px !important;
+    padding: 0.18rem 0.15rem !important;
+  }
+
+  .land-miner-icon {
+    height: 1.55rem !important;
+    width: 1.55rem !important;
+  }
+
+  .land-unit-btn {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    gap: 0.32rem !important;
+    padding: 0.18rem 0.3rem !important;
+    min-height: 2.05rem !important;
+  }
+
+  .land-unit-icon {
+    height: 1.55rem !important;
+    width: 1.55rem !important;
+  }
+
+  .land-unit-text {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+  }
+
+  .land-unit-name {
+    font-size: 9.5px !important;
+    line-height: 1.08 !important;
+  }
+
+  .land-unit-meta {
+    font-size: 8.5px !important;
+    line-height: 1.05 !important;
+  }
+
+  .land-unit-sub {
+    display: none !important;
+  }
+
+  .land-stance-box {
+    display: flex !important;
+    padding: 0.15rem !important;
+    gap: 0.15rem !important;
+  }
+
+  .land-stance-btn {
+    padding: 0.12rem 0.32rem !important;
+    font-size: 9px !important;
+    gap: 0.2rem !important;
+  }
+
+  .land-hide {
+    display: none !important;
+  }
+
+  .land-title-crest {
+    height: 2.75rem !important;
+    width: 2.75rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .land-title-h1 {
+    font-size: 2rem !important;
+    line-height: 1.05 !important;
+  }
+
+  .land-title-sub {
+    font-size: 0.78rem !important;
+    margin-top: 0.25rem !important;
+  }
+
+  .land-title-wrap {
+    padding-top: max(0.35rem, env(safe-area-inset-top)) !important;
+    padding-bottom: max(0.35rem, env(safe-area-inset-bottom)) !important;
+    gap: 0.35rem !important;
+  }
+
+  .land-title-card-pad {
+    padding: 0.25rem 0.3rem !important;
+  }
 }
 
 .scrollbar-thin {

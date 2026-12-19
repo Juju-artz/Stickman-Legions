@@ -754,7 +754,7 @@ export default function App() {
             ? `${u.name} Lv.${lv} (${u.roleTitle}) — Price ${u.price}g, Cap ${u.capacity}, HP ${u.hp}, DPS ${u.dps}, AoE ${u.areaOfDamage}px, Range ${u.attackRange}px${!hasCapacity ? ' (Army full)' : ''}`
             : `${u.name} — Locked! Clear Chapter 1 Level ${reqLv - 1} to unlock.`
         }
-        className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-lg border px-1 py-1 text-center transition-all duration-150 sm:flex-row sm:items-center sm:justify-start sm:gap-2 sm:px-2 sm:py-1.5 sm:text-left ${
+        className={`land-unit-btn relative flex min-w-0 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-lg border px-1 py-1 text-center transition-all duration-150 sm:flex-row sm:items-center sm:justify-start sm:gap-2 sm:px-2 sm:py-1.5 sm:text-left ${
           !unlocked
             ? 'cursor-not-allowed border-[#322b23] bg-[#14110e]/85 opacity-55'
             : disabled
@@ -771,7 +771,7 @@ export default function App() {
           />
         )}
 
-        <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#ede3cc]/95 shadow-inner sm:h-9 sm:w-9">
+        <div className="land-unit-icon relative flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#ede3cc]/95 shadow-inner sm:h-9 sm:w-9">
           <div className={!unlocked ? 'opacity-30 grayscale' : ''}>
             <UnitIcon unitId={id} className="h-6 w-6 sm:h-8 sm:w-8" />
           </div>
@@ -781,7 +781,7 @@ export default function App() {
             </span>
           ) : (
             <>
-              <span className="absolute -top-1 -left-1 hidden h-3.5 w-3.5 items-center justify-center rounded bg-[#181410] font-mono text-[8px] font-bold text-[#e5dccb] ring-1 ring-[#5c4f3c] sm:flex">
+              <span className="land-hide absolute -top-1 -left-1 hidden h-3.5 w-3.5 items-center justify-center rounded bg-[#181410] font-mono text-[8px] font-bold text-[#e5dccb] ring-1 ring-[#5c4f3c] sm:flex">
                 {u.hotkey}
               </span>
               {lv > 1 && mode !== 'sandbox' && (
@@ -794,12 +794,12 @@ export default function App() {
         </div>
 
         <div className="relative w-full min-w-0 sm:flex-1">
-          <div className="flex flex-col items-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-1">
-            <span className={`max-w-full truncate text-[9px] font-bold leading-tight sm:text-xs ${unlocked ? 'text-[#f6ebd4]' : 'text-[#8c7f6c]'}`}>
+          <div className="land-unit-text flex flex-col items-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-1">
+            <span className={`land-unit-name max-w-full truncate text-[9px] font-bold leading-tight sm:text-xs ${unlocked ? 'text-[#f6ebd4]' : 'text-[#8c7f6c]'}`}>
               {u.name}
             </span>
             {unlocked ? (
-              <span className="shrink-0 font-mono text-[9px] font-bold leading-tight tabular-nums sm:text-[10px]">
+              <span className="land-unit-meta shrink-0 font-mono text-[9px] font-bold leading-tight tabular-nums sm:text-[10px]">
                 <span className="text-[#fbbf24]">{mode === 'sandbox' ? 'Free' : `${u.price}g`}</span>
                 {mode !== 'sandbox' && (
                   <span className={`ml-1 ${hasCapacity ? 'text-[#93c5fd]' : 'text-[#f87171]'}`}>
@@ -808,12 +808,12 @@ export default function App() {
                 )}
               </span>
             ) : (
-              <span className="shrink-0 font-mono text-[9px] font-bold leading-tight text-[#a8987e]">
+              <span className="land-unit-meta shrink-0 font-mono text-[9px] font-bold leading-tight text-[#a8987e]">
                 Lv.{reqLv}
               </span>
             )}
           </div>
-          <div className="hidden truncate font-mono text-[9px] text-[#cbbda4] tabular-nums lg:block">
+          <div className="land-unit-sub hidden truncate font-mono text-[9px] text-[#cbbda4] tabular-nums lg:block">
             {unlocked ? `${u.hp}HP · ${u.dps}DPS · R${u.attackRange}` : `Clear Lv.${reqLv - 1} to unlock`}
           </div>
         </div>
@@ -835,10 +835,17 @@ export default function App() {
 
       {/* TITLE MENU OVERLAY */}
       {screen === 'TITLE_MENU' && !rosterOpen && !skillTreeOpen && !campaignOpen && !upgradesOpen && !achievementsOpen && (
-        <div className="ui-modal-backdrop scrollbar-thin safe-top safe-bottom safe-x absolute inset-0 z-20 flex flex-col justify-between gap-4 overflow-y-auto bg-gradient-to-b from-[#17130e]/75 via-[#17130e]/38 to-[#17130e]/92 sm:p-8">
+        <div className="land-title-wrap ui-modal-backdrop scrollbar-thin safe-top safe-bottom safe-x absolute inset-0 z-20 flex flex-col justify-between gap-4 overflow-y-auto bg-gradient-to-b from-[#17130e]/75 via-[#17130e]/38 to-[#17130e]/92 sm:p-8">
           <div className="flex items-center justify-between gap-4">
-            <div className="font-display text-lg font-bold tracking-wider text-[#f6e8c8] whitespace-nowrap shrink-0">
-              Stickman Legions
+            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+              <img
+                src="./app-logo.jpg"
+                alt="Stickman Legions"
+                className="h-8 w-8 rounded-lg border border-[#e0a83e]/75 object-cover shadow-md"
+              />
+              <span className="font-display text-base font-bold tracking-wider text-[#f6e8c8] sm:text-lg">
+                Stickman Legions
+              </span>
             </div>
             <div className="flex items-center gap-3 text-xs text-[#e5dccb]">
               {totalStars > 0 && (
@@ -870,13 +877,18 @@ export default function App() {
           </div>
 
           <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+            <img
+              src="./app-logo.jpg"
+              alt="Stickman Legions crest"
+              className="land-title-crest mb-3 h-16 w-16 rounded-2xl border-2 border-[#e0a83e]/80 object-cover shadow-[0_8px_32px_rgba(224,168,62,0.28)] sm:h-20 sm:w-20"
+            />
             <h1
-              className="font-display text-4xl font-extrabold tracking-wide text-[#faf2df] drop-shadow-md sm:text-6xl"
+              className="land-title-h1 font-display text-4xl font-extrabold tracking-wide text-[#faf2df] drop-shadow-md sm:text-6xl"
               style={{ textWrap: 'balance' }}
             >
               Stickman Legions
             </h1>
-            <p className="mt-2.5 max-w-xl text-sm text-[#e8decb] drop-shadow sm:text-base">
+            <p className="land-title-sub mt-2.5 max-w-xl text-sm text-[#e8decb] drop-shadow sm:text-base">
               Out-mine your rival, breach fortress gates, battle the Arcane Conclave across 4 story chapters, and conquer 5 hardness tiers.
             </p>
 
@@ -995,7 +1007,7 @@ export default function App() {
                 <button
                   key={id}
                   onClick={() => openRosterWith(id)}
-                  className="group flex shrink-0 flex-col items-center rounded-lg border border-[#6e5d45]/60 bg-[#1c1712]/80 px-1.5 py-1.5 text-center backdrop-blur-xs transition-all hover:border-[#e0a83e] hover:bg-[#282119]/90 lg:shrink"
+                  className="land-title-card-pad group flex shrink-0 flex-col items-center rounded-lg border border-[#6e5d45]/60 bg-[#1c1712]/80 px-1.5 py-1.5 text-center backdrop-blur-xs transition-all hover:border-[#e0a83e] hover:bg-[#282119]/90 lg:shrink"
                 >
                   <div className="overflow-hidden rounded border border-[#473c2e]/70">
                     <UnitPreviewCanvas
@@ -1024,9 +1036,9 @@ export default function App() {
       {/* ACTIVE BATTLE HUD */}
       {(screen === 'PLAYING' || screen === 'PAUSED') && (
         <>
-          <div className="safe-top safe-x pointer-events-none absolute top-0 left-0 right-0 z-10 flex flex-wrap items-center justify-between gap-1.5 bg-gradient-to-b from-[#17130e]/92 via-[#17130e]/70 to-transparent pb-2 sm:gap-2">
-            <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
-              <div className="flex items-center gap-1 rounded-lg border border-[#6e5a3e]/80 bg-[#1e1913]/90 px-2 py-1 shadow backdrop-blur-xs sm:gap-1.5 sm:px-3">
+          <div className="land-topbar safe-top safe-x pointer-events-none absolute top-0 left-0 right-0 z-10 flex flex-wrap items-center justify-between gap-1.5 bg-gradient-to-b from-[#17130e]/92 via-[#17130e]/65 to-transparent pb-2 sm:gap-2">
+            <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+              <div className="flex items-center gap-1 rounded-lg border border-[#6e5a3e]/80 bg-[#1e1913]/90 px-2 py-0.5 shadow backdrop-blur-xs sm:gap-1.5 sm:px-2.5 sm:py-1">
                 <Coins className="h-3.5 w-3.5 text-[#fbbf24] sm:h-4 sm:w-4" />
                 <span className="font-mono text-xs font-bold text-[#fde68a] tabular-nums sm:text-sm">
                   {mode === 'sandbox' ? '∞' : hud.gold}
@@ -1036,7 +1048,7 @@ export default function App() {
               {mode !== 'sandbox' && (
                 <div
                   title={`Army Capacity: ${hud.armyCapacity}/${hud.maxArmyCapacity} (freed automatically when a unit falls)`}
-                  className="flex flex-col justify-center rounded-lg border border-[#5a4e3d]/80 bg-[#1e1913]/90 px-2 py-0.5 shadow backdrop-blur-xs sm:px-2.5 sm:py-1"
+                  className="flex flex-col justify-center rounded-lg border border-[#5a4e3d]/80 bg-[#1e1913]/90 px-1.5 py-0.5 shadow backdrop-blur-xs sm:px-2 sm:py-0.5"
                 >
                   <div className="flex items-center gap-1 text-[10px] font-bold sm:text-[11px]">
                     <Users className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" style={{ color: capColor }} />
@@ -1044,7 +1056,7 @@ export default function App() {
                       {hud.armyCapacity}/{hud.maxArmyCapacity}
                     </span>
                   </div>
-                  <div className="mt-0.5 h-1 w-full min-w-[38px] overflow-hidden rounded-full bg-[#120f0b] sm:min-w-[54px]">
+                  <div className="mt-0.5 h-1 w-full min-w-[34px] overflow-hidden rounded-full bg-[#120f0b] sm:min-w-[46px]">
                     <div
                       className="h-full rounded-full transition-all duration-300 ease-out"
                       style={{ width: `${capPct}%`, backgroundColor: capColor }}
@@ -1053,15 +1065,15 @@ export default function App() {
                 </div>
               )}
 
-              <div className="flex w-20 flex-col gap-0.5 sm:w-40">
-                <div className="flex items-baseline justify-between text-[10px] font-semibold sm:text-[11px]">
+              <div className="land-statue-box flex w-20 flex-col gap-0.5 sm:w-36">
+                <div className="flex items-baseline justify-between gap-1 text-[9.5px] font-semibold sm:text-[11px]">
                   <span className="truncate text-[#93c5fd]">
-                    <span className="sm:hidden">Order</span>
-                    <span className="hidden sm:inline">Order Statue</span>
+                    <span className="lg:hidden">Order</span>
+                    <span className="hidden lg:inline">Order Statue</span>
                   </span>
                   <span className="font-mono text-[#f5ebd6] tabular-nums">
-                    <span className="sm:hidden">{hud.playerStatueHp}</span>
-                    <span className="hidden sm:inline">{hud.playerStatueHp}/{hud.playerStatueMaxHp}</span>
+                    <span className="lg:hidden">{hud.playerStatueHp}</span>
+                    <span className="hidden lg:inline">{hud.playerStatueHp}/{hud.playerStatueMaxHp}</span>
                   </span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-[#17130e] ring-1 ring-[#475569]">
@@ -1084,17 +1096,22 @@ export default function App() {
               </div>
             </div>
 
-            <div className="hidden items-center gap-2 text-xs text-[#f2e8d4] md:flex">
-              <span className="font-display font-bold tracking-wide text-[#f6e8c8]">
+            <div className="land-stage-pill hidden min-w-0 items-center gap-1.5 truncate text-xs text-[#f2e8d4] lg:flex">
+              <span className="truncate font-display font-bold tracking-wide text-[#f6e8c8]">
                 {mode === 'sandbox'
-                  ? 'Sandbox Skirmish'
+                  ? 'Sandbox'
                   : mode === 'endless'
-                    ? 'Endless Survival'
-                    : `Ch${hud.chapterId}-${hud.chapterLevel}: ${hud.stageName}`}
+                    ? 'Endless'
+                    : (
+                      <>
+                        <span className="lg:hidden">Ch{hud.chapterId}-{hud.chapterLevel}</span>
+                        <span className="hidden lg:inline">Ch{hud.chapterId}-{hud.chapterLevel}: {hud.stageName}</span>
+                      </>
+                    )}
               </span>
               {mode !== 'sandbox' && (
                 <span
-                  className="font-mono text-[10px] font-bold uppercase"
+                  className="land-hide font-mono text-[10px] font-bold uppercase"
                   style={{ color: DIFFICULTY_MODIFIERS[hud.difficulty].color }}
                 >
                   {DIFFICULTY_MODIFIERS[hud.difficulty].label}
@@ -1102,7 +1119,7 @@ export default function App() {
               )}
               {mode === 'campaign' && hud.stageTwist !== 'standard' && (
                 <span
-                  className="font-mono text-[10px] font-semibold"
+                  className="land-hide font-mono text-[10px] font-semibold"
                   style={{ color: STAGE_TWIST_META[hud.stageTwist].color }}
                   title={STAGE_TWIST_META[hud.stageTwist].desc}
                 >
@@ -1115,8 +1132,8 @@ export default function App() {
                 <>
                   <span className="text-[#a8987e]">·</span>
                   <span className="font-mono tabular-nums text-[#e5dccb]">W{hud.waveNumber}</span>
-                  <span className="text-[#a8987e]">·</span>
-                  <span className="font-mono tabular-nums text-[#fca5a5]" title="Enemy treasury gold (earned from enemy miners & kills)">
+                  <span className="land-hide text-[#a8987e]">·</span>
+                  <span className="land-hide font-mono tabular-nums text-[#fca5a5]" title="Enemy treasury gold (earned from enemy miners & kills)">
                     Foe {hud.enemyGold}g
                   </span>
                 </>
@@ -1129,28 +1146,28 @@ export default function App() {
               )}
             </div>
 
-            <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+            <div className="pointer-events-auto flex shrink-0 items-center gap-1 sm:gap-2">
               {mode === 'endless' ? (
-                <div className="flex items-center gap-1.5 rounded-lg border border-[#7f1d1d] bg-[#2b1414]/90 px-2 py-1 text-[11px] sm:gap-2 sm:px-3 sm:text-xs">
+                <div className="flex items-center gap-1.5 rounded-lg border border-[#7f1d1d] bg-[#2b1414]/90 px-2 py-0.5 text-[11px] sm:gap-2 sm:px-3 sm:py-1 sm:text-xs">
                   <Skull className="h-3.5 w-3.5 text-[#fca5a5]" />
                   <span className="font-mono font-bold text-[#fecaca] tabular-nums">
                     W{hud.waveNumber}
                   </span>
-                  <span className="hidden text-[#a8987e] sm:inline">·</span>
-                  <span className="hidden font-mono text-[11px] text-[#e5dccb] tabular-nums sm:inline">
+                  <span className="land-hide hidden text-[#a8987e] sm:inline">·</span>
+                  <span className="land-hide hidden font-mono text-[11px] text-[#e5dccb] tabular-nums sm:inline">
                     Best {Math.max(progress.bestEndlessWave, hud.waveNumber)}
                   </span>
                 </div>
               ) : (
-                <div className="flex w-20 flex-col gap-0.5 sm:w-40">
-                  <div className="flex items-baseline justify-between text-[10px] font-semibold sm:text-[11px]">
+                <div className="land-statue-box flex w-20 flex-col gap-0.5 sm:w-36">
+                  <div className="flex items-baseline justify-between gap-1 text-[9.5px] font-semibold sm:text-[11px]">
                     <span className="font-mono text-[#f5ebd6] tabular-nums">
-                      <span className="sm:hidden">{hud.enemyStatueHp}</span>
-                      <span className="hidden sm:inline">{hud.enemyStatueHp}/{hud.enemyStatueMaxHp}</span>
+                      <span className="lg:hidden">{hud.enemyStatueHp}</span>
+                      <span className="hidden lg:inline">{hud.enemyStatueHp}/{hud.enemyStatueMaxHp}</span>
                     </span>
                     <span className="truncate text-[#fca5a5]">
-                      <span className="sm:hidden">Empire</span>
-                      <span className="hidden sm:inline">Empire Statue</span>
+                      <span className="lg:hidden">Empire</span>
+                      <span className="hidden lg:inline">Empire Statue</span>
                     </span>
                   </div>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-[#17130e] ring-1 ring-[#475569]">
@@ -1177,7 +1194,7 @@ export default function App() {
                 <button
                   onClick={openSkillTree}
                   title="Open Skill Tree"
-                  className="flex h-8 items-center gap-1 rounded-md border border-[#9a722d] bg-[#2a2115]/90 px-2 text-[11px] font-semibold text-[#fde68a] transition-colors hover:bg-[#3a2d1b] whitespace-nowrap shrink-0"
+                  className="land-hud-btn flex h-8 items-center gap-1 rounded-md border border-[#9a722d] bg-[#2a2115]/90 px-2 text-[11px] font-semibold text-[#fde68a] transition-colors hover:bg-[#3a2d1b] whitespace-nowrap shrink-0"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span className="hidden lg:inline">{progress.skillPoints}</span>
@@ -1185,7 +1202,7 @@ export default function App() {
                 <button
                   onClick={() => engineRef.current?.setShowRanges(!hud.showRanges)}
                   title="Toggle Range & AoE Overlay (R)"
-                  className={`flex h-8 items-center gap-1 rounded-md border px-2 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`land-hud-btn flex h-8 items-center gap-1 rounded-md border px-2 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     hud.showRanges
                       ? 'border-[#e0a83e] bg-[#e0a83e] text-[#17130d]'
                       : 'border-[#5c4f3d] bg-[#1e1913]/85 text-[#e5dccb] hover:bg-[#2c251c]'
@@ -1196,7 +1213,7 @@ export default function App() {
                 <button
                   onClick={() => engineRef.current?.setSpeed(hud.speedMultiplier === 1 ? 2 : 1)}
                   title="Toggle Battle Speed"
-                  className={`flex h-8 items-center gap-1 rounded-md border px-2 font-mono text-[11px] font-bold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`land-hud-btn flex h-8 items-center gap-0.5 rounded-md border px-1.5 font-mono text-[11px] font-bold transition-colors whitespace-nowrap shrink-0 ${
                     hud.speedMultiplier === 2
                       ? 'border-[#e0a83e] bg-[#e0a83e] text-[#17130d]'
                       : 'border-[#5c4f3d] bg-[#1e1913]/85 text-[#e5dccb] hover:bg-[#2c251c]'
@@ -1208,21 +1225,21 @@ export default function App() {
                 <button
                   onClick={() => openRosterWith('ironblade')}
                   title="Open Unit Roster"
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-[#5c4f3d] bg-[#1e1913]/85 text-[#e5dccb] transition-colors hover:bg-[#2c251c]"
+                  className="land-hud-btn flex h-8 w-8 items-center justify-center rounded-md border border-[#5c4f3d] bg-[#1e1913]/85 text-[#e5dccb] transition-colors hover:bg-[#2c251c]"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                 </button>
                 <button
                   onClick={toggleMute}
                   title="Toggle Sound"
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-[#5c4f3d] bg-[#1e1913]/85 text-[#e5dccb] transition-colors hover:bg-[#2c251c]"
+                  className="land-hud-btn flex h-8 w-8 items-center justify-center rounded-md border border-[#5c4f3d] bg-[#1e1913]/85 text-[#e5dccb] transition-colors hover:bg-[#2c251c]"
                 >
                   {progress.muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
                 </button>
                 <button
                   onClick={togglePause}
                   title="Pause (P / Esc)"
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-[#5c4f3d] bg-[#1e1913]/85 text-[#e5dccb] transition-colors hover:bg-[#2c251c]"
+                  className="land-hud-btn flex h-8 w-8 items-center justify-center rounded-md border border-[#5c4f3d] bg-[#1e1913]/85 text-[#e5dccb] transition-colors hover:bg-[#2c251c]"
                 >
                   {screen === 'PAUSED' ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
                 </button>
@@ -1231,7 +1248,7 @@ export default function App() {
           </div>
 
           {/* Boss Health Bar & Active Manual Control Bar */}
-          <div className="safe-x pointer-events-none absolute top-[calc(max(0.45rem,env(safe-area-inset-top))+2.65rem)] left-0 right-0 z-10 flex flex-col items-center gap-1.5">
+          <div className="land-boss-offset safe-x pointer-events-none absolute top-[calc(max(0.45rem,env(safe-area-inset-top))+2.65rem)] left-0 right-0 z-10 flex flex-col items-center gap-1.5">
             {hud.bossHp && (
               <div className="ui-hud-drop w-full max-w-md rounded-lg border border-[#991b1b] bg-[#1e1111]/92 px-3 py-1.5 shadow-xl backdrop-blur-xs">
                 <div className="flex items-center justify-between text-xs font-bold">
@@ -1323,7 +1340,7 @@ export default function App() {
           </div>
 
           {/* 10-Unit Bottom Command Dock + Miner + Spells */}
-          <div className="safe-bottom safe-x absolute bottom-0 left-0 right-0 z-10 flex flex-col gap-1 bg-gradient-to-t from-[#14110d]/96 via-[#18140f]/94 to-transparent pt-2.5">
+          <div className="land-dock safe-bottom safe-x absolute bottom-0 left-0 right-0 z-10 flex flex-col gap-1 bg-gradient-to-t from-[#14110d]/96 via-[#18140f]/94 to-transparent pt-2.5">
             <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-1.5 sm:flex-nowrap sm:gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 {SPELL_ORDER.map((spellId) => {
@@ -1343,7 +1360,7 @@ export default function App() {
                       onClick={() => engineRef.current?.castSpell(spellId)}
                       disabled={!ready}
                       title={`${cfg.name} (${cfg.hotkey}) — ${cfg.desc} · ${cfg.cooldown}s cooldown`}
-                      className={`relative flex items-center gap-1.5 overflow-hidden rounded-md border px-2 py-1 text-[11px] font-semibold transition-all ${
+                      className={`land-spell-btn relative flex items-center gap-1.5 overflow-hidden rounded-md border px-2 py-1 text-[11px] font-semibold transition-all ${
                         activeRally
                           ? 'border-[#fde047] bg-[#423212] text-[#fef08a]'
                           : ready
@@ -1357,7 +1374,7 @@ export default function App() {
                           style={{ transform: `scaleX(${cd})`, transformOrigin: 'left' }}
                         />
                       )}
-                      <span className="relative rounded bg-[#14110d] px-1 font-mono text-[9px] font-bold text-[#fbbf24]">
+                      <span className="land-hide relative rounded bg-[#14110d] px-1 font-mono text-[9px] font-bold text-[#fbbf24]">
                         {cfg.hotkey}
                       </span>
                       <Icon className="relative h-3.5 w-3.5 text-[#fbbf24]" />
@@ -1438,7 +1455,7 @@ export default function App() {
                     onClick={() => engineRef.current?.recruitUnit('miner')}
                     disabled={disabled}
                     title={`Gold Miner (M) — ${m.price}g · Cap ${m.capacity} · ${MINER_MINE_DURATION}s mining (+${getMinerTripGold(progress.unitLevels.miner ?? 1)}g/trip). No passive gold — miners & kills fund your army.${!hasCapacity ? ' (Army full)' : ''}`}
-                    className={`relative flex w-[54px] shrink-0 flex-col items-center justify-center overflow-hidden rounded-lg border p-1 text-center transition-all duration-150 sm:w-[82px] sm:p-1.5 ${
+                    className={`land-miner-btn relative flex w-[54px] shrink-0 flex-col items-center justify-center overflow-hidden rounded-lg border p-1 text-center transition-all duration-150 sm:w-[82px] sm:p-1.5 ${
                       disabled
                         ? 'cursor-not-allowed border-[#3d352a] bg-[#1a1612]/80 opacity-55'
                         : 'border-[#9a722d] bg-[#241e15]/94 hover:border-[#fbbf24] hover:bg-[#31281b]'
@@ -1450,16 +1467,16 @@ export default function App() {
                         style={{ transform: `scaleY(${cd})`, transformOrigin: 'bottom' }}
                       />
                     )}
-                    <div className="relative flex h-8 w-8 items-center justify-center rounded-md bg-[#ede3cc]/95 shadow-inner sm:h-9 sm:w-9">
+                    <div className="land-miner-icon relative flex h-8 w-8 items-center justify-center rounded-md bg-[#ede3cc]/95 shadow-inner sm:h-9 sm:w-9">
                       <UnitIcon unitId="miner" className="h-7 w-7 sm:h-8 sm:w-8" />
-                      <span className="absolute -top-1 -left-1 hidden h-3.5 w-3.5 items-center justify-center rounded bg-[#181410] font-mono text-[8px] font-bold text-[#fde047] ring-1 ring-[#9a722d] sm:flex">
+                      <span className="land-hide absolute -top-1 -left-1 hidden h-3.5 w-3.5 items-center justify-center rounded bg-[#181410] font-mono text-[8px] font-bold text-[#fde047] ring-1 ring-[#9a722d] sm:flex">
                         M
                       </span>
                     </div>
-                    <span className="relative mt-0.5 text-[9px] font-bold leading-tight text-[#fef3c7] sm:mt-1 sm:text-[10px]">
+                    <span className="land-unit-name relative mt-0.5 text-[9px] font-bold leading-tight text-[#fef3c7] sm:mt-1 sm:text-[10px]">
                       Miner ({hud.minerCount})
                     </span>
-                    <span className="relative font-mono text-[9px] font-bold leading-tight tabular-nums sm:text-[10px]">
+                    <span className="land-unit-meta relative font-mono text-[9px] font-bold leading-tight tabular-nums sm:text-[10px]">
                       <span className="text-[#fbbf24]">{mode === 'sandbox' ? 'Free' : `${m.price}g`}</span>
                       {mode !== 'sandbox' && (
                         <span className={`ml-0.5 ${hasCapacity ? 'text-[#93c5fd]' : 'text-[#f87171]'}`}>
@@ -1483,7 +1500,7 @@ export default function App() {
 
               {/* Formation Stance / Sandbox Team Controls */}
               {mode !== 'sandbox' ? (
-                <div className="hidden flex-col justify-between gap-1 rounded-lg border border-[#4f4334] bg-[#1a1612]/90 p-1 shrink-0 sm:flex">
+                <div className="land-stance-box hidden flex-col justify-between gap-1 rounded-lg border border-[#4f4334] bg-[#1a1612]/90 p-1 shrink-0 sm:flex">
                   <StanceButton
                     active={hud.stance === 'attack'}
                     onClick={() => handleStance('attack')}
@@ -1934,7 +1951,7 @@ function StanceButton({
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[10px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+      className={`land-stance-btn flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[10px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
         active
           ? 'bg-[#e0a83e] text-[#17130d]'
           : 'text-[#cbbda4] hover:bg-[#2a231b] hover:text-white'
